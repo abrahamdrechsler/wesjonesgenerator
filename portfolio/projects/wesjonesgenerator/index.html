@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WJA Generator — Abe Drechsler</title>
+    <meta
+      name="description"
+      content="An experiment in procedural architecture inspired by Wes Jones. Explore how a building goes together, from its structural frame to a single hinge."
+    />
+    <link rel="stylesheet" href="/case-study.css" />
+    <style>
+      figure img {
+        aspect-ratio: auto;
+      }
+      figure a {
+        background: transparent;
+      }
+      .studies {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .studies figure {
+        margin-bottom: 0;
+      }
+      .studies figcaption {
+        font-size: 12px;
+      }
+      @media (max-width: 520px) {
+        .studies {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#story">Skip to story</a>
+    <div class="layout">
+      <aside>
+        <a class="name" href="/">Abe Drechsler</a>
+        <p class="bio">I’m an architect and product leader building tools for the built world.</p>
+        <nav aria-label="Portfolio">
+          <a href="/">Select Works<span>3</span></a>
+          <a href="/?category=experiments" aria-current="true">Experiments<span>23</span></a>
+          <a href="/blog/">Thoughts<span>2</span></a>
+        </nav>
+        <div class="social">
+          <a href="https://linkedin.com/in/abedrechsler">LinkedIn</a>
+          <a href="https://x.com/abe_drechsler">X</a>
+        </div>
+      </aside>
+      <main id="story">
+        <header>
+          <p class="eyebrow"><a href="/?category=architecture">Architecture</a> / Project story</p>
+          <h1>WJA Generator</h1>
+          <p class="subtitle">
+            An experiment in procedurally generated architecture inspired by the drawings of Wes Jones.
+          </p>
+          <div class="intro-actions">
+            <a class="prototype" href="/wesjonesgenerator">Open the generator</a>
+            <span><a href="https://github.com/abrahamdrechsler/wesjonesgenerator">Source on GitHub</a></span>
+          </div>
+        </header>
+        <figure>
+          <a href="/wesjonesgenerator" aria-label="Explore the design institute in WJA Generator"
+            ><img
+              src="/images/wesjonesgenerator.webp"
+              alt="Three wings of a design institute with exposed trusses, red awnings and a raised walkway."
+              width="1260"
+              height="894"
+          /></a>
+          <figcaption>
+            Design institute, seed 51037. The red awnings extend on pairs of scissor arms.
+          </figcaption>
+        </figure>
+        <div class="story-copy">
+          <section class="story-section">
+            <h2>What moves?</h2>
+            <div>
+              <p>
+                I studied
+                <a href="https://jonespartners.com/text.html"
+                  >Wes Jones’s architecture and rendering techniques</a
+                >
+                in architecture school. I still come back to his drawings. My eye goes straight to the hinge
+                at the edge of a panel, or the rails that run out past the end of a building. I start trying
+                to figure out what moves.
+              </p>
+              <p>
+                When I saw
+                <a href="https://x.com/andrewheumann/status/2136877573623918783"
+                  >Andrew Heumann’s Brutalism Generator</a
+                >, I wanted to try something similar with the parts I love in Jones’s work. Could I write a
+                set of rules that would give me something new to take apart every time?
+              </p>
+            </div>
+          </section>
+          <section class="story-section">
+            <h2>Building from a seed</h2>
+            <div>
+              <p>
+                Each drawing starts with a number. The generator uses it to lay out connected bays, choose how
+                they meet the ground and fit each one with a frame, walls, a roof and moving parts. A short
+                span might shelter a single room. A long run of bays can carry an entire factory line.
+              </p>
+              <p>
+                The two drawings below share a seed. Look at the yellow beams above the roof in the first
+                drawing. In the second, those same beams are red and the roof has lifted away from the frame.
+                You can open either one and drag <strong>Explode</strong> to put the pieces back together or
+                pull them apart.
+              </p>
+            </div>
+          </section>
+          <div class="studies">
+            <figure>
+              <a
+                href="/wesjonesgenerator?seed=430098724&amp;program=1&amp;ink=8&amp;view=0&amp;open=45&amp;explode=0"
+                aria-label="Open the assembled ridge lookout"
+                ><img
+                  src="lookout.webp"
+                  alt="A ridge lookout in blue and yellow, with a cable-supported canopy over the stair landing."
+                  loading="lazy"
+              /></a>
+              <figcaption>Ridge lookout · Alameda</figcaption>
+            </figure>
+            <figure>
+              <a
+                href="/wesjonesgenerator?seed=430098724&amp;program=1&amp;ink=1&amp;view=0&amp;open=45&amp;explode=72"
+                aria-label="Open the exploded ridge lookout"
+                ><img
+                  src="exploded.webp"
+                  alt="The same lookout with its canopy, roof beams and exterior panels separated and numbered."
+                  loading="lazy"
+              /></a>
+              <figcaption>Exploded view · Vermilion</figcaption>
+            </figure>
+          </div>
+          <section class="story-section">
+            <h2>At the scale of a hinge</h2>
+            <div>
+              <p>
+                Open the ridge lookout, press play beside <strong>Deploy</strong> and watch the fins turn.
+                Click a single blade to see its dimensions and material, then orbit around it to find the
+                pivot. I built a <a href="/wesjonesgenerator?library=1">library of 267 parts</a> so you can
+                also start with a detail and find a building that uses it.
+              </p>
+            </div>
+          </section>
+        </div>
+        <footer>
+          <div>
+            <strong>Try WJA Generator.</strong>
+            <p>Choose a program and generate a new form.</p>
+          </div>
+          <a class="prototype" href="/wesjonesgenerator">Open the generator</a>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

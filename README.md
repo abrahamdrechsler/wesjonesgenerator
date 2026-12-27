@@ -1,6 +1,6 @@
 # WJA Generator
 
-[Open the generator](https://abedrechsler.com/wesjonesgenerator) · [Component library](https://abedrechsler.com/wesjonesgenerator?library=1)
+[Project story](https://abedrechsler.com/projects/wesjonesgenerator/) · [Open the generator](https://abedrechsler.com/wesjonesgenerator) · [Component library](https://abedrechsler.com/wesjonesgenerator?library=1)
 
 A browser-based architectural drawing generator inspired by Wes Jones and [Andrew Heumann’s generator](https://andrewheumann.com/brutalism-generator/). The models are procedural Three.js assemblies. The drawing combines a 3D mesh, visible edges, projection shadows, registration guides, a color field and numbered leaders.
 
@@ -66,7 +66,7 @@ Use a description, a building name or up to five JPEG, PNG or WebP photos. The r
 
 ## Portfolio build
 
-Run `npm run build:portfolio` to generate the extensionless project page and associated static assets in `portfolio-dist/`. Merge its contents into the existing portfolio release at the site root. The regular `npm run build` produces the standalone version in `dist/`.
+Run `npm run build:portfolio` to build the generator at `/wesjonesgenerator`, its project story at `/projects/wesjonesgenerator/`, and associated static assets in `portfolio-dist/`. Merge its contents into the existing portfolio release at the site root. The regular `npm run build` produces the standalone version in `dist/`.
 
 ## Checks
 
