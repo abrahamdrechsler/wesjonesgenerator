@@ -74,7 +74,11 @@ Run `npm run build:portfolio` to build the generator at `/wesjonesgenerator`, it
 
 On abedrechsler.com the **New form** button sends a same-origin POST with no body or cookies. The counter groups activations by a keyed code derived from the connecting IP. Each row holds one code and its running click count. No raw IPs, seeds or individual event histories are saved by this counter. Shared and changing network addresses make this an approximate measure of engagement. Page views, history arrows, Random seed and global shortcuts do not increment it. The generator still works offline or when the request is blocked.
 
-The portfolio Worker re-exports `WjaClicks` from `worker/counter.mjs`, binds it as `WJA_CLICKS` with a SQLite class migration, and routes `/wesjonesgenerator/new-form` to `countNewForm` in `worker/new-form.mjs`. Preserve the binding and object name across deployments. Reports are private. In [Cloudflare Data Studio](https://developers.cloudflare.com/durable-objects/observability/data-studio/), open the `new-form` object and run
+The portfolio Worker re-exports `WjaClicks` from `worker/counter.mjs`, binds it as `WJA_CLICKS` with a SQLite class migration, and routes `/wesjonesgenerator/new-form` to `countNewForm` in `worker/new-form.mjs`. Preserve the binding and object name across deployments. The [private dashboard](https://abedrechsler.com/wesjonesgenerator/stats) reports lifetime counts and ranks address codes. The Worker routes the stats path and its subpaths to `stats` in `worker/stats.mjs` before static assets. Only an approved browser can trigger the report query. The stats page sets its own secure, HTTP-only browser cookie. Clearing website data or reaching 180 days requires fresh approval.
+
+To approve a browser, open the dashboard on a device you control. Use **Copy ID** and set the Worker secret `WJA_STATS_DEVICE` to that 24-character uppercase public fingerprint via `wrangler secret put WJA_STATS_DEVICE` in the portfolio Worker directory. Approve only IDs you have verified on your own device. Never copy the cookie. Replacing the fingerprint revokes the previous browser. Removing the secret locks the dashboard. Keep the same Durable Object binding when updating the Worker.
+
+For direct inspection in [Cloudflare Data Studio](https://developers.cloudflare.com/durable-objects/observability/data-studio/), open the `new-form` object and run
 
 ```sql
 SELECT visitor, clicks FROM new_form_clicks ORDER BY clicks DESC;

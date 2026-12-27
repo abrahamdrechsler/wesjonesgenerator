@@ -7,6 +7,10 @@ export class WjaClicks extends DurableObject {
     this.table = new ClickTable(ctx.storage)
   }
 
+  report(offset, limit) {
+    return this.table.report(offset, limit)
+  }
+
   increment(address) {
     return this.table.increment(address)
   }

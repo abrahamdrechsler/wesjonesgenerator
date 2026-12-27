@@ -1,4 +1,4 @@
-// This route has no read API. Reports are available in Cloudflare Data Studio.
+// Public write endpoint. Only the separate owner dashboard can request reports.
 export async function countNewForm(request, env) {
   const response = (status) => new Response(null, { status, headers: { 'Cache-Control': 'no-store' } })
   const { origin, hostname } = new URL(request.url)
@@ -30,6 +30,31 @@ export class ClickTable {
       kv.put('visitor-key', key)
     }
     this.key = crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  }
+
+  report(offset, limit) {
+    const summary = this.sql
+      .exec(
+        `
+      SELECT count(*) AS ips, coalesce(sum(clicks),0) AS total,
+        coalesce(max(clicks),0) AS peak,
+        count(*) FILTER (WHERE clicks > 1) AS repeat,
+        count(*) FILTER (WHERE clicks BETWEEN 2 AND 4) AS few,
+        count(*) FILTER (WHERE clicks BETWEEN 5 AND 9) AS some,
+        count(*) FILTER (WHERE clicks BETWEEN 10 AND 24) AS many,
+        count(*) FILTER (WHERE clicks >= 25) AS most
+      FROM new_form_clicks`,
+      )
+      .one()
+    const start = offset < summary.ips ? offset : 0
+    const rows = this.sql
+      .exec(
+        'SELECT substr(visitor,1,10) AS code, clicks FROM new_form_clicks ORDER BY clicks DESC, visitor LIMIT ? OFFSET ?',
+        limit,
+        start,
+      )
+      .toArray()
+    return { ...summary, rows, start, limit }
   }
 
   async increment(address) {
