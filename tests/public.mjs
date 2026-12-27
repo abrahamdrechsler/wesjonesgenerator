@@ -14,8 +14,9 @@ try {
   const page = await browser.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  const origin = 'https://portfolio.test'
+  const origin = 'https://abedrechsler.com'
   const path = '/wesjonesgenerator'
+  const events = []
   await page.setRequestInterception(true)
   page.on('request', async (req) => {
     const url = new URL(req.url())
@@ -30,6 +31,10 @@ try {
     }[file.split('.').pop()]
     try {
       assert.equal(url.origin, origin)
+      if (url.pathname === path + '/new-form') {
+        events.push(req)
+        return req.respond({ status: events.length === 1 ? 204 : 503 })
+      }
       assert.ok(file === path + '.html' || file.startsWith(path + '-assets/'))
       const body = await readFile('portfolio-dist' + file)
       await req.respond({ status: 200, contentType: mime, body })
@@ -63,7 +68,26 @@ try {
     if ([320, 393, 1440].includes(width))
       await page.screenshot({ path: '.test-output/public-' + width + '.png' })
   }
-  await page.click('.shuffle')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowLeft')
+  await page.keyboard.press('Space')
+  await page.click('footer .choice > button')
+  await page.click('.vary')
+  assert.equal(events.length, 0)
+  for (let i = 1; i <= 2; i++) {
+    const before = page.url()
+    const recorded = page.waitForResponse(r => r.url() === origin + path + '/new-form', { timeout: 4000 })
+    await page.click('.shuffle')
+    await recorded
+    assert.notEqual(page.url(), before)
+    assert.equal(events.length, i)
+    const req = events[i - 1]
+    assert.equal(req.method(), 'POST')
+    assert.equal(req.headers()['x-wja-action'], 'new-form')
+    assert.equal(req.headers().origin, origin)
+    assert.equal(req.postData(), undefined)
+    assert.equal(req.headers().referer, origin + '/')
+  }
   assert.equal(new URL(page.url()).pathname, path)
   await page.goto(origin + path + '?library=1')
   await page.waitForSelector('.inventory')

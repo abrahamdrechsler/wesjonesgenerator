@@ -65,6 +65,9 @@ void document.fonts?.load('14px "IBM Plex Mono"').catch(() => {})
 const viewIcons = [Box, Move3D, PanelTop, SplitSquareHorizontal, Scan, Move3D]
 const localApp = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
 const localResearch = localApp && location.protocol === 'http:' && location.hostname !== '[::1]'
+const trackNewForm =
+  ['abedrechsler.com', 'www.abedrechsler.com'].includes(location.hostname) &&
+  location.pathname === '/wesjonesgenerator'
 const getName = (s: Study) => s.model?.title || identity(s.seed, s.form).title
 const slug = (s: Study) =>
   getName(s)
@@ -846,7 +849,19 @@ function App() {
           </div>
           <button
             className="shuffle"
-            onClick={random}
+            onClick={() => {
+              random()
+              if (!trackNewForm || reference) return
+              // Keep drawing offline, even if a content blocker or the counter is unavailable.
+              void fetch('/wesjonesgenerator/new-form', {
+                method: 'POST',
+                headers: { 'X-WJA-Action': 'new-form' },
+                credentials: 'omit',
+                mode: 'same-origin',
+                referrerPolicy: 'origin',
+                keepalive: true,
+              }).catch(() => {})
+            }}
             title={reference ? 'Restyle (Space)' : 'Generate a new form (Space)'}
           >
             <Shuffle />
@@ -995,6 +1010,12 @@ function App() {
                     </div>
                   ))}
                 </dl>
+                {trackNewForm && (
+                  <p>
+                    New form clicks are counted using a private code derived from your IP address.
+                    The counter stores only the code and click total. It uses no cookies.
+                  </p>
+                )}
               </div>
             ) : (
               localApp &&

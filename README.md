@@ -70,6 +70,17 @@ Use a description, a building name or up to five JPEG, PNG or WebP photos. The r
 
 Run `npm run build:portfolio` to build the generator at `/wesjonesgenerator`, its project story at `/projects/wesjonesgenerator/`, and associated static assets in `portfolio-dist/`. Merge its contents into the existing portfolio release at the site root. The regular `npm run build` produces the standalone version in `dist/`.
 
+### New form counter
+
+On abedrechsler.com the **New form** button sends a same-origin POST with no body or cookies. The counter groups activations by a keyed code derived from the connecting IP. Each row holds one code and its running click count. No raw IPs, seeds or individual event histories are saved by this counter. Shared and changing network addresses make this an approximate measure of engagement. Page views, history arrows, Random seed and global shortcuts do not increment it. The generator still works offline or when the request is blocked.
+
+The portfolio Worker re-exports `WjaClicks` from `worker/counter.mjs`, binds it as `WJA_CLICKS` with a SQLite class migration, and routes `/wesjonesgenerator/new-form` to `countNewForm` in `worker/new-form.mjs`. Preserve the binding and object name across deployments. Reports are private. In [Cloudflare Data Studio](https://developers.cloudflare.com/durable-objects/observability/data-studio/), open the `new-form` object and run
+
+```sql
+SELECT visitor, clicks FROM new_form_clicks ORDER BY clicks DESC;
+SELECT COUNT(*) AS distinct_ips, COALESCE(SUM(clicks), 0) AS total_clicks FROM new_form_clicks;
+```
+
 ## Checks
 
 ```sh
