@@ -1,8 +1,10 @@
 # WJA Generator
 
+An independent procedural architecture experiment inspired by [Andrew Heumann’s Brutalism Generator](https://andrewheumann.com/brutalism-generator/) and the work of [Wes Jones](https://jonespartners.com/text.html).
+
 [Project story](https://abedrechsler.com/projects/wesjonesgenerator/) · [Open the generator](https://abedrechsler.com/wesjonesgenerator) · [Component library](https://abedrechsler.com/wesjonesgenerator?library=1)
 
-A browser-based architectural drawing generator inspired by Wes Jones and [Andrew Heumann’s generator](https://andrewheumann.com/brutalism-generator/). The models are procedural Three.js assemblies. The drawing combines a 3D mesh, visible edges, projection shadows, registration guides, a color field and numbered leaders.
+The generator builds each model in the browser with Three.js. The drawing combines a 3D mesh, visible edges, projected shadows, registration guides, a color field and numbered leaders.
 
 ## Run locally
 
